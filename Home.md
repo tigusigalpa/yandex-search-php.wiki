@@ -1,30 +1,31 @@
-# Welcome to the Yandex Search PHP SDK Wiki!
+# Добро пожаловать в Wiki по Yandex Search PHP SDK!
 
-This wiki provides detailed documentation for the `tigusigalpa/yandex-search-php` package, a PHP 8.0+ SDK for the [Yandex Search API](https://aistudio.yandex.ru/docs/ru/search-api/concepts/index.html).
 
-Whether you're building a custom search for your website, integrating AI-powered answers, analyzing keyword trends, or performing image lookups, this SDK provides a clean, modern, and testable interface to the full power of Yandex's search technology.
+Эта вики содержит подробную документацию по пакету `tigusigalpa/yandex-search-php` — SDK для PHP 8.0+, предназначенному для работы с [Yandex Search API](https://aistudio.yandex.ru/docs/ru/search-api/concepts/index.html).
 
-## What's Inside
+Независимо от того, создаете ли вы кастомный поиск для своего сайта, интегрируете ответы на базе искусственного интеллекта, анализируете тренды ключевых слов или выполняете поиск по изображениям, этот SDK предоставляет чистый, современный и тестируемый интерфейс ко всей мощи поисковых технологий Яндекса.
 
-This package is more than just a simple API wrapper. It's a full-featured SDK designed for professional PHP and Laravel development:
+## Что внутри
 
-- **Multiple Search Modes:** Classic Web Search, Generative Search (powered by YandexGPT), Image Search, and Wordstat keyword analytics.
-- **Asynchronous Support:** Fire off long-running search queries and poll for results later without blocking your application.
-- **Type-Safe DTOs:** Every API response is mapped to a dedicated, read-only Data Transfer Object. No more guessing array keys or dealing with unstructured data.
-- **Laravel Ready:** Includes a service provider, facade, and configuration file for seamless integration with the Laravel framework.
-- **Testable:** The underlying Guzzle client is easily mockable, allowing you to write unit tests for your application code without hitting the actual Yandex API.
-- **Modern PHP:** Built for PHP 8.0+ with strict types and modern syntax.
+Этот пакет — не просто обычная обертка для API. Это полнофункциональный SDK, разработанный для профессиональной разработки на PHP и Laravel:
 
-## Navigation
+- **Несколько режимов поиска:** Классический веб-поиск, генеративный поиск (на базе YandexGPT), поиск по изображениям и аналитика ключевых слов Wordstat.
+- **Асинхронная поддержка:** Запускайте длительные поисковые запросы и получайте результаты позже, не блокируя ваше приложение.
+- **Типобезопасные DTO:** Каждый ответ API преобразуется в специальный объект передачи данных (DTO) с доступом только для чтения. Больше не нужно угадывать ключи массивов или работать с неструктурированными данными.
+- **Готовность к Laravel:** Включает сервис-провайдер, фасад и файл конфигурации для бесшовной интеграции с фреймворком Laravel.
+- **Тестируемость:** Базовый Guzzle-клиент легко подменяется, что позволяет писать юнит-тесты для логики вашего приложения, не обращаясь к реальному API Яндекса.
+- **Современный PHP:** Создан для PHP 8.0+ со строгой типизацией и современным синтаксисом.
 
-Use the sidebar to navigate through the wiki pages:
+## Навигация
 
-- **[Installation & Configuration](https://github.com/tigusigalpa/yandex-search-php/wiki/Installation-&-Configuration)**: Get the package installed and configured for both plain PHP and Laravel.
-- **[Quick Start](https://github.com/tigusigalpa/yandex-search-php/wiki/Quick-Start)**: Your first three lines to a working search.
-- **[Web Search](https://github.com/tigusigalpa/yandex-search-php/wiki/Web-Search)**: Dive into classic text search with filtering, sorting, and grouping.
-- **[Generative Search](https://github.com/tigusigalpa/yandex-search-php/wiki/Generative-Search)**: Learn how to get AI-synthesized answers with sources.
-- **[Image Search](https://github.com/tigusigalpa/yandex-search-php/wiki/Image-Search)**: Find images by text or perform reverse image lookups.
-- **[Wordstat](https://github.com/tigusigalpa/yandex-search-php/wiki/Wordstat)**: Access keyword popularity, trends, and regional data.
-- **[Asynchronous Requests](https://github.com/tigusigalpa/yandex-search-php/wiki/Asynchronous-Requests)**: Master non-blocking API calls.
-- **[Data Transfer Objects (DTOs)](https://github.com/tigusigalpa/yandex-search-php/wiki/Data-Transfer-Objects-(DTOs))**: Understand the structure of the response objects.
-- **[Testing](https://github.com/tigusigalpa/yandex-search-php/wiki/Testing)**: Learn how to test your integration.
+Используйте боковую панель для навигации по страницам вики:
+
+- **[Установка и настройка](https://github.com/tigusigalpa/yandex-search-php/wiki/Установка-и-настройка)**: Установите и настройте пакет как для чистого PHP, так и для Laravel.
+- **[Быстрый старт](https://github.com/tigusigalpa/yandex-search-php/wiki/Быстрый-старт)**: Ваши первые три строки кода для работающего поиска.
+- **[Веб-поиск](https://github.com/tigusigalpa/yandex-search-php/wiki/Веб-поиск)**: Погрузитесь в классический текстовый поиск с фильтрацией, сортировкой и группировкой.
+- **[Генеративный поиск](https://github.com/tigusigalpa/yandex-search-php/wiki/Генеративный-поиск)**: Узнайте, как получать синтезированные ИИ ответы с указанием источников.
+- **[Поиск по изображениям](https://github.com/tigusigalpa/yandex-search-php/wiki/Поиск-по-изображениям)**: Находите изображения по текстовому описанию или выполняйте обратный поиск по изображениям.
+- **[Wordstat](https://github.com/tigusigalpa/yandex-search-php/wiki/Wordstat)**: Получайте доступ к данным о популярности ключевых слов, трендах и региональной статистике.
+- **[Асинхронные запросы](https://github.com/tigusigalpa/yandex-search-php/wiki/Асинхронные-запросы)**: Освойте неблокирующие вызовы API.
+- **[Объекты передачи данных (DTO)](https://github.com/tigusigalpa/yandex-search-php/wiki/Объекты-передачи-данных-(DTO))**: Изучите структуру объектов ответа.
+- **[Тестирование](https://github.com/tigusigalpa/yandex-search-php/wiki/Тестирование)**: Узнайте, как тестировать вашу интеграцию.
