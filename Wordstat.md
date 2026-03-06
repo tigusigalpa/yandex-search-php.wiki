@@ -1,60 +1,60 @@
-The Wordstat resource provides programmatic access to the analytics of [Yandex Wordstat](https://wordstat.yandex.ru/). It allows you to analyze keyword popularity, view search trends over time, and see how interest varies by region.
+Ресурс Wordstat предоставляет программный доступ к аналитике [Яндекс.Вордстат](https://wordstat.yandex.ru/). Он позволяет анализировать популярность ключевых слов, просматривать динамику поисковых запросов во времени и видеть, как интерес меняется в зависимости от региона.
 
-All Wordstat methods are accessed via the `wordstat()` resource:
+Все методы Wordstat доступны через ресурс `wordstat()`:
 
 ```php
 $wordstat = $searchClient->wordstat();
 ```
 
-## Get Top Related Phrases
+## Получить топ связанных фраз
 
-Discover what other phrases people are searching for in conjunction with your target keyword. The `getTop()` method returns a `WordstatTopDTO` containing a list of related phrases and their search counts.
+Узнайте, какие еще фразы люди ищут вместе с вашим целевым ключевым словом. Метод `getTop()` возвращает объект `WordstatTopDTO`, содержащий список связанных фраз и количество их поисковых запросов.
 
 ```php
-$top = $searchClient->wordstat()->getTop("Laravel framework", [
-    "numPhrases" => 20, // Number of phrases to return
-    "regions" => [213], // Moscow
+$top = $searchClient->wordstat()->getTop("фреймворк Laravel", [
+    "numPhrases" => 20, // Количество возвращаемых фраз
+    "regions" => [213], // Москва
     "devices" => "DEVICE_ALL",
 ]);
 
-echo "Top phrases related to '{$top->phrase}':\n";
+echo "Топ фраз, связанных с '{$top->phrase}':\n";
 foreach ($top->topPhrases as $phrase) {
-    echo "- {$phrase['phrase']}: {$phrase['count']} searches\n";
+    echo "- {$phrase['phrase']}: {$phrase['count']} запросов\n";
 }
 ```
 
-## Get Dynamics Over Time
+## Получить динамику во времени
 
-Track the popularity of a keyword over a period. The `getDynamics()` method returns a `WordstatDynamicsDTO` with a history of search counts.
+Отслеживайте популярность ключевого слова за определенный период. Метод `getDynamics()` возвращает `WordstatDynamicsDTO` с историей количества поисковых запросов.
 
 ```php
-$dynamics = $searchClient->wordstat()->getDynamics("PHP programming", [
-    "regions" => [1], // Russia
+$dynamics = $searchClient->wordstat()->getDynamics("программирование на PHP", [
+    "regions" => [1], // Россия
     "devices" => "DEVICE_DESKTOP",
 ]);
 
-echo "Search dynamics for '{$dynamics->phrase}':\n";
+echo "Динамика поиска для '{$dynamics->phrase}':\n";
 foreach ($dynamics->dynamics as $period) {
-    echo "- {$period['date']}: {$period['count']} searches\n";
+    echo "- {$period['date']}: {$period['count']} запросов\n";
 }
 ```
 
-## Get Regional Distribution
+## Получить региональное распределение
 
-Find out where a keyword is most popular. The `getRegionsDistribution()` method returns a `WordstatRegionsDistributionDTO` that breaks down search volume by geographic area.
+Узнайте, где ключевое слово наиболее популярно. Метод `getRegionsDistribution()` возвращает `WordstatRegionsDistributionDTO`, который показывает распределение объема поиска по географическим областям.
 
 ```php
 $distribution = $searchClient->wordstat()->getRegionsDistribution("Laravel");
 
-echo "Regional interest for '{$distribution->phrase}':\n";
+echo "Региональный интерес для '{$distribution->phrase}':\n";
 foreach ($distribution->regionsDistribution as $region) {
-    echo "- {$region['name']}: {$region['count']} searches\n";
+    echo "- {$region['name']}: {$region['count']} запросов\n";
 }
 ```
 
-## Get Region Tree
+## Получить дерево регионов
 
-To effectively use the `regions` filter, you need the correct region IDs. The `getRegionTree()` method provides the entire hierarchy of Yandex's geographic regions, returning a `WordstatRegionTreeDTO`.
+Для эффективного использования фильтра `regions` вам понадобятся правильные идентификаторы регионов. Метод `getRegionTree()` предоставляет полную иерархию географических регионов Яндекса, возвращая `WordstatRegionTreeDTO`.
 
 ```php
 $tree = $searchClient->wordstat()->getRegionTree();
@@ -71,11 +71,11 @@ function printRegions($regions, $level = 0) {
 printRegions($tree->regions);
 ```
 
-### Device Filter
+### Фильтр по устройствам
 
-For `getTop()` and `getDynamics()`, you can filter by the device type used for the search. The available options are:
+Для `getTop()` и `getDynamics()` вы можете фильтровать по типу устройства, использованного для поиска. Доступные опции:
 
--   `DEVICE_ALL` (Default)
+-   `DEVICE_ALL` (по умолчанию)
 -   `DEVICE_DESKTOP`
 -   `DEVICE_PHONE`
 -   `DEVICE_TABLET`
